@@ -43,6 +43,12 @@ if (!function_exists('resolve_project_preview_image')) {
             return $cache[$projectUrl];
         }
 
+        // Fetching each site on every page load is slow, so keep results for an hour.
+        $cacheFile = sys_get_temp_dir() . '/djm-preview-' . md5($projectUrl) . '.txt';
+        if (is_readable($cacheFile) && filemtime($cacheFile) > time() - 3600) {
+            return $cache[$projectUrl] = (string)file_get_contents($cacheFile);
+        }
+
         $html = '';
 
         if (function_exists('curl_init')) {
@@ -92,6 +98,7 @@ if (!function_exists('resolve_project_preview_image')) {
                     $resolved = normalize_project_image_url(trim($matches[1]), $projectUrl);
                     if ($resolved !== '') {
                         $cache[$projectUrl] = $resolved;
+                        @file_put_contents($cacheFile, $resolved);
                         return $resolved;
                     }
                 }
@@ -99,6 +106,7 @@ if (!function_exists('resolve_project_preview_image')) {
         }
 
         $cache[$projectUrl] = $fallbackPath;
+        @file_put_contents($cacheFile, $fallbackPath);
         return $cache[$projectUrl];
     }
 }
@@ -111,11 +119,13 @@ if (!function_exists('get_deployed_projects')) {
                 'name' => 'PokeVote - Vote for Your Favorite Pokemon',
                 'description' => 'Choose between two Pokemon, cast your vote, and help shape live rankings using PokeAPI data.',
                 'url' => 'https://pokevote.djm-apps.com',
+                'image' => '/assets/previews/pokevote.png',
             ],
             [
                 'name' => 'Davey Maps',
                 'description' => 'Explore maps and locations with Davey Maps.',
                 'url' => 'https://davey-maps.djm-apps.com',
+                'image' => '/assets/previews/davey-maps.png',
             ],
             [
                 'name' => 'Sentinel — Observability Platform',
@@ -126,11 +136,18 @@ if (!function_exists('get_deployed_projects')) {
                 'name' => 'GH Resolver — HTTP Edge Cache Lab',
                 'description' => 'A small HTTP caching edge in front of a GitHub API origin, with a React UI to look up public profiles and experiment with cache hits, TTL, and stale-while-refresh.',
                 'url' => 'https://githublookup.djm-apps.com',
+                'image' => '/assets/previews/gh-resolver.png',
+            ],
+            [
+                'name' => 'FactoryFlow — Manufacturing Intelligence',
+                'description' => 'An interactive 3D factory driven by a 30-day synthetic simulation, with work orders, dispatch, quality, material shortages, and bottleneck analytics computed from an event log.',
+                'url' => 'https://factoryflow.djm-apps.com',
             ],
         ];
 
         foreach ($projects as &$project) {
-            $project['image'] = resolve_project_preview_image($project['url']);
+            // A local 'image' wins; otherwise use the site's own og:image.
+            $project['image'] ??= resolve_project_preview_image($project['url']);
         }
         unset($project);
 

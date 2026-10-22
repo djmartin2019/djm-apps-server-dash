@@ -121,10 +121,41 @@ function getDiskStats(): array
     ];
 }
 
+function getCpuCores(): int
+{
+    if (PHP_OS_FAMILY === 'Linux' && is_readable('/proc/cpuinfo')) {
+        $count = preg_match_all('/^processor\s*:/m', (string)file_get_contents('/proc/cpuinfo'));
+        return max((int)$count, 1);
+    }
+
+    if (PHP_OS_FAMILY === 'Darwin') {
+        return max((int)trim((string)@shell_exec('sysctl -n hw.ncpu 2>/dev/null')), 1);
+    }
+
+    return 1;
+}
+
+function getUptimeSeconds(): int
+{
+    if (PHP_OS_FAMILY === 'Linux' && is_readable('/proc/uptime')) {
+        return (int)floatval((string)file_get_contents('/proc/uptime'));
+    }
+
+    if (PHP_OS_FAMILY === 'Darwin') {
+        $raw = (string)@shell_exec('sysctl -n kern.boottime 2>/dev/null');
+        if (preg_match('/sec = (\d+)/', $raw, $match)) {
+            return max(time() - (int)$match[1], 0);
+        }
+    }
+
+    return 0;
+}
+
 $serverTime = date('Y-m-d H:i:s');
 
 echo json_encode([
-    'cpu' => getCpuLoad(),
+    'cpu' => getCpuLoad() + ['cores' => getCpuCores()],
+    'uptime' => getUptimeSeconds(),
     'memory' => getMemoryStatsMb(),
     'disk' => getDiskStats(),
     'time' => $serverTime,
