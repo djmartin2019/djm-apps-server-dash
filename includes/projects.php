@@ -143,6 +143,21 @@ if (!function_exists('get_deployed_projects')) {
                 'description' => 'An interactive 3D factory driven by a 30-day synthetic simulation, with work orders, dispatch, quality, material shortages, and bottleneck analytics computed from an event log.',
                 'url' => 'https://factoryflow.djm-apps.com',
             ],
+            [
+                'name' => 'Birdbrain — Bird Species Identifier',
+                'description' => 'Identify bird species from photos. BirdBrain Voyager covers 1,535 combined species; CUB models cover 200 North American species.',
+                'url' => 'https://birdbrain.djm-apps.com',
+            ],
+            [
+                'name' => 'Davey Cooks — Good Food, Made at Home',
+                'description' => 'A personal cooking journal: recipes made at home, what worked, what didn\'t, and what I\'ll do differently next time.',
+                'url' => 'https://davey-cooks.djm-apps.com',
+            ],
+            [
+                'name' => 'Projects',
+                'description' => 'Project hub hosted at projects.djm-apps.com.',
+                'url' => 'https://projects.djm-apps.com',
+            ],
         ];
 
         foreach ($projects as &$project) {
