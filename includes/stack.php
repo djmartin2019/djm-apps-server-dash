@@ -11,6 +11,8 @@ if (!function_exists('get_stack_projects')) {
             'sentinel' => 'Sentinel',
             'gh-resolver' => 'GH Resolver',
             'factoryflow' => 'FactoryFlow',
+            'birdbrain' => 'Birdbrain',
+            'davey-cooks' => 'Davey Cooks',
             'daveylash' => 'Daveylash',
             'parallax' => 'Parallax',
             'wish-club' => 'Wish Club',
@@ -31,7 +33,7 @@ if (!function_exists('get_tech_stack')) {
             [
                 'name' => 'TypeScript',
                 'logo' => "$devicon/typescript/typescript-original.svg",
-                'projects' => ['sentinel', 'gh-resolver', 'factoryflow', 'daveylash', 'parallax', 'wish-club'],
+                'projects' => ['sentinel', 'gh-resolver', 'factoryflow', 'birdbrain', 'davey-cooks', 'daveylash', 'parallax', 'wish-club'],
                 'description' => 'The default language for my newer apps, from FactoryFlow\'s simulation engine and Sentinel\'s services to Daveylash\'s game server.',
             ],
             [
@@ -45,6 +47,12 @@ if (!function_exists('get_tech_stack')) {
                 'logo' => "$devicon/php/php-original.svg",
                 'projects' => ['dashboard', 'pokevote'],
                 'description' => 'Lightweight server-side rendering for this dashboard and PokeVote, including the live server stats endpoint.',
+            ],
+            [
+                'name' => 'Python',
+                'logo' => "$devicon/python/python-original.svg",
+                'projects' => ['birdbrain'],
+                'description' => 'Trains Birdbrain\'s bird species models and runs its prediction API.',
             ],
             [
                 'name' => 'Java',
@@ -63,26 +71,32 @@ if (!function_exists('get_tech_stack')) {
             [
                 'name' => 'React',
                 'logo' => "$devicon/react/react-original.svg",
-                'projects' => ['sentinel', 'gh-resolver', 'daveylash', 'parallax', 'wish-club'],
-                'description' => 'UI for Sentinel\'s observability dashboard, GH Resolver\'s cache inspector, Daveylash\'s TV and phone screens, Parallax, and Wish Club.',
+                'projects' => ['sentinel', 'gh-resolver', 'davey-cooks', 'daveylash', 'parallax', 'wish-club'],
+                'description' => 'UI for Sentinel\'s observability dashboard, GH Resolver\'s cache inspector, Daveylash\'s TV and phone screens, Davey Cooks, Parallax, and Wish Club.',
+            ],
+            [
+                'name' => 'Svelte',
+                'logo' => "$devicon/svelte/svelte-original.svg",
+                'projects' => ['birdbrain'],
+                'description' => 'Birdbrain\'s photo upload and results UI, built with SvelteKit as a static site.',
             ],
             [
                 'name' => 'Next.js',
                 'logo' => "$simple/nextdotjs/ffffff",
-                'projects' => ['sentinel', 'parallax', 'wish-club'],
-                'description' => 'Powers the Sentinel dashboard, the Parallax reading experience, and all of Wish Club, with server-rendered views throughout.',
+                'projects' => ['sentinel', 'davey-cooks', 'parallax', 'wish-club'],
+                'description' => 'Powers the Sentinel dashboard, Parallax, and Wish Club with server-rendered views, and builds Davey Cooks as a fully static site.',
             ],
             [
                 'name' => 'Vite',
                 'logo' => "$devicon/vitejs/vitejs-original.svg",
-                'projects' => ['gh-resolver', 'factoryflow', 'daveylash'],
-                'description' => 'Fast dev server and production bundler for GH Resolver\'s frontend, the FactoryFlow static build, and Daveylash\'s game client.',
+                'projects' => ['gh-resolver', 'factoryflow', 'birdbrain', 'daveylash'],
+                'description' => 'Fast dev server and production bundler for the GH Resolver and Birdbrain frontends, the FactoryFlow static build, and Daveylash\'s game client.',
             ],
             [
                 'name' => 'Tailwind CSS',
                 'logo' => "$devicon/tailwindcss/tailwindcss-original.svg",
-                'projects' => ['sentinel', 'parallax', 'wish-club'],
-                'description' => 'Utility-first styling for the Sentinel dashboard, Parallax, and Wish Club.',
+                'projects' => ['sentinel', 'davey-cooks', 'parallax', 'wish-club'],
+                'description' => 'Utility-first styling for the Sentinel dashboard, Davey Cooks, Parallax, and Wish Club.',
             ],
 
             // Backend & data
@@ -97,6 +111,18 @@ if (!function_exists('get_tech_stack')) {
                 'logo' => "$devicon/spring/spring-original.svg",
                 'projects' => ['parallax'],
                 'description' => 'Serves the Parallax API that the Next.js frontend reads from, backed by PostgreSQL.',
+            ],
+            [
+                'name' => 'FastAPI',
+                'logo' => "$devicon/fastapi/fastapi-original.svg",
+                'projects' => ['birdbrain'],
+                'description' => 'Birdbrain\'s prediction API: takes a bird photo and returns the likely species.',
+            ],
+            [
+                'name' => 'PyTorch',
+                'logo' => "$devicon/pytorch/pytorch-original.svg",
+                'projects' => ['birdbrain'],
+                'description' => 'Trains and runs Birdbrain\'s EfficientNet and ResNet50 image classifiers.',
             ],
             [
                 'name' => 'PostgreSQL',
@@ -121,20 +147,20 @@ if (!function_exists('get_tech_stack')) {
             [
                 'name' => 'Docker',
                 'logo' => "$devicon/docker/docker-original.svg",
-                'projects' => ['dashboard', 'pokevote', 'davey-maps', 'sentinel', 'gh-resolver', 'daveylash', 'parallax', 'wish-club'],
+                'projects' => ['dashboard', 'pokevote', 'davey-maps', 'sentinel', 'gh-resolver', 'birdbrain', 'daveylash', 'parallax', 'wish-club'],
                 'description' => 'Runs each app in its own isolated container, so deployments behave the same on every VPS.',
             ],
             [
                 'name' => 'Nginx',
                 'logo' => "$simple/nginx/009639",
-                'projects' => ['gh-resolver'],
-                'description' => 'Serves GH Resolver\'s built frontend inside its container.',
+                'projects' => ['gh-resolver', 'birdbrain'],
+                'description' => 'Serves the built GH Resolver and Birdbrain frontends inside their containers, and proxies Birdbrain\'s API requests.',
             ],
             [
                 'name' => 'Apache',
                 'logo' => "$devicon/apache/apache-original.svg",
-                'projects' => ['server', 'dashboard', 'factoryflow'],
-                'description' => 'The front door for every app: virtual hosts, TLS, and reverse proxying, plus FactoryFlow\'s static hosting.',
+                'projects' => ['server', 'dashboard', 'factoryflow', 'davey-cooks'],
+                'description' => 'The front door for every app: virtual hosts, TLS, and reverse proxying, plus static hosting for FactoryFlow and Davey Cooks.',
             ],
             [
                 'name' => 'Ubuntu',
