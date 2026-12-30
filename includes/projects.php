@@ -154,6 +154,21 @@ if (!function_exists('get_deployed_projects')) {
                 'description' => 'A personal cooking journal: recipes made at home, what worked, what didn\'t, and what I\'ll do differently next time.',
                 'url' => 'https://davey-cooks.djm-apps.com',
             ],
+            [
+                'name' => 'Daveylash — Party Game',
+                'description' => 'Silly questions, sillier answers. A party game for one TV and everybody\'s phones.',
+                'url' => 'https://daveylash.djm-apps.com',
+            ],
+            [
+                'name' => 'Parallax — Perspective Without the Noise',
+                'description' => 'Understand political issues in 60 seconds, then investigate the original evidence as deeply as you want.',
+                'url' => 'https://parallax.djm-apps.com',
+            ],
+            [
+                'name' => 'Wish Club — Wishlists for Easy Gift-Giving',
+                'description' => 'Add the things you\'d love to your wishlist, share it with friends and family, and take the guesswork out of gift-giving.',
+                'url' => 'https://wish-club.djm-apps.com',
+            ],
         ];
 
         foreach ($projects as &$project) {
